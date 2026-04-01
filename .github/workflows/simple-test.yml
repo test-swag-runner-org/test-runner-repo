@@ -1,0 +1,16 @@
+name: Simple Runner Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: self-hosted
+    
+    steps:
+    - name: Check runner
+      run: |
+        echo "Running on self-hosted runner"
+        echo "Runner OS: $(uname -s)"
+        echo "Runner Arch: $(uname -m)"
+        echo "Test successful!"
