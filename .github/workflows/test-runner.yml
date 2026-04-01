@@ -1,0 +1,32 @@
+name: Test Self-Hosted Runner
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test-runner:
+    runs-on: [self-hosted, test-mac-runner]
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Print system info
+      run: |
+        echo "Running on self-hosted runner"
+        uname -a
+        sw_vers
+        system_profiler SPHardwareDataType | grep "Memory\|Processor"
+    
+    - name: Run simple test
+      run: |
+        echo "Hello from self-hosted runner!"
+        echo "Current directory: $(pwd)"
+        echo "Runner labels: ${{ runner.labels }}"
+    
+    - name: Create test file
+      run: |
+        echo "Test file created at $(date)" > test-output.txt
+        cat test-output.txt
